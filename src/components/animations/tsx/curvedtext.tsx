@@ -39,7 +39,6 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
   const textPathRef = useRef<SVGTextPathElement | null>(null);
   const pathRef = useRef<SVGPathElement | null>(null);
   const [spacing, setSpacing] = useState(0);
-  const [offset, setOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const uid = useId();
   const pathId = `curve-${uid}`;
@@ -68,7 +67,6 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
     if (textPathRef.current) {
       const initial = -spacing;
       textPathRef.current.setAttribute("startOffset", initial + "px");
-      setOffset(initial);
     }
   }, [spacing]);
 
@@ -86,7 +84,6 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
         if (newOffset <= -wrapPoint) newOffset += wrapPoint;
         if (newOffset > 0) newOffset -= wrapPoint;
         textPathRef.current.setAttribute("startOffset", newOffset + "px");
-        setOffset(newOffset);
       }
       frame = requestAnimationFrame(step);
     };
@@ -116,7 +113,6 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
     if (newOffset <= -wrapPoint) newOffset += wrapPoint;
     if (newOffset > 0) newOffset -= wrapPoint;
     textPathRef.current.setAttribute("startOffset", newOffset + "px");
-    setOffset(newOffset);
   };
 
   const endDrag = () => {
@@ -156,12 +152,7 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
         </defs>
         {ready && (
           <text fontWeight="bold" xmlSpace="preserve" className={className}>
-            <textPath
-              ref={textPathRef}
-              href={`#${pathId}`}
-              startOffset={offset + "px"}
-              xmlSpace="preserve"
-            >
+            <textPath ref={textPathRef} href={`#${pathId}`} xmlSpace="preserve">
               {totalText}
             </textPath>
           </text>
